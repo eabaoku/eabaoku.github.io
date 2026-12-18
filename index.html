@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EA宝库 · 专业量化策略库与定制服务</title>
+<meta name="description" content="EA宝库——专注量化自动交易策略（Expert Advisor）的研究与服务，提供上百种策略、定制开发、策略复刻、市面最新策略更新与推荐。">
+<style>
+  :root{
+    --bg:#0b0e14;          /* 页面底色 */
+    --bg-2:#11151e;        /* 次级背景 */
+    --panel:#171d29;       /* 卡片面板 */
+    --panel-2:#1d2433;     /* 面板悬浮 */
+    --line:#272f40;        /* 边框 */
+    --line-soft:#202739;
+    --text:#e8edf5;        /* 主文字 */
+    --text-2:#aab4c6;      /* 次文字 */
+    --muted:#6f7b91;       /* 弱文字 */
+    --brand:#f0b90b;       /* 品牌金 */
+    --brand-2:#ffcf3f;
+    --cta:#ffd60a;         /* 转化亮黄（比品牌金更跳，专用于关键按钮） */
+    --cta-2:#ffe45e;
+    --up:#f6465d;          /* 涨/收益 红 */
+    --up-soft:rgba(246,70,93,.12);
+    --down:#0ecb81;        /* 跌/回撤 绿 */
+    --down-soft:rgba(14,203,129,.12);
+    --shadow:0 16px 44px rgba(0,0,0,.4);
+    --shadow-sm:0 6px 20px rgba(0,0,0,.28);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--bg-2)}
+  ::-webkit-scrollbar-thumb{background:#333c50;border-radius:8px;border:2px solid var(--bg-2)}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+    font-size:14px;font-weight:600;padding:12px 22px;border-radius:9px;transition:.22s ease;font-family:inherit;white-space:nowrap;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn-brand{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#1a1404;box-shadow:0 8px 22px rgba(240,185,11,.22)}
+  .btn-brand:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(240,185,11,.35)}
+  .btn-cta{background:linear-gradient(135deg,var(--cta-2),var(--cta));color:#1a1404;font-weight:800;box-shadow:0 8px 26px rgba(255,214,10,.34),inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn-cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,214,10,.5)}
+  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-ghost{background:var(--panel-2);color:var(--text-2);border:1px solid var(--line)}
+  .btn-ghost:hover{background:#242c3d;color:var(--text)}
+  .btn-danger{background:var(--up-soft);color:var(--up);border:1px solid rgba(246,70,93,.3)}
+  .btn-danger:hover{background:rgba(246,70,93,.2)}
+  .btn-sm{padding:8px 14px;font-size:12.5px;border-radius:7px}
+
+  /* ===== Nav ===== */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,14,20,.82);backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:.3s}
+  header.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.4px}
+  .logo .mark{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#1a1404;box-shadow:0 6px 16px rgba(240,185,11,.28)}
+  .logo .mark svg{width:21px;height:21px}
+  .logo small{display:block;font-size:8.5px;color:var(--muted);font-weight:600;letter-spacing:2px;margin-top:-3px}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{font-size:14px;color:var(--text-2);font-weight:500;transition:.2s}
+  .nav-links a:hover{color:var(--brand)}
+  .btn-nav{background:var(--brand);color:#1a1404;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700}
+  .nav-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:7px 11px;transition:.2s;width:200px}
+  .nav-search:focus-within{border-color:rgba(240,185,11,.5);background:rgba(255,255,255,.06)}
+  .nav-search svg{width:15px;height:15px;color:var(--muted);flex:none}
+  .nav-search input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:100%;font-family:inherit}
+  .nav-search input::placeholder{color:var(--muted)}
+  .nav-search kbd{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-family:inherit;flex:none}
+  .nav-ext{display:flex;align-items:center;gap:12px}
+  .admin-link{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;transition:.2s}
+  .admin-link:hover{color:var(--brand)}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--text)}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;overflow:hidden;margin-top:68px;
+    background:
+      radial-gradient(900px 460px at 82% -8%,rgba(240,185,11,.14),transparent 60%),
+      radial-gradient(800px 480px at 8% 18%,rgba(35,58,95,.35),transparent 60%),
+      linear-gradient(135deg,#0c1017,#121826 55%,#0c1119);
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{content:"";position:absolute;inset:0;opacity:.4;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent);}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:46px;align-items:center;padding:74px 0 80px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1px;color:var(--brand);border:1px solid rgba(240,185,11,.35);background:rgba(240,185,11,.07);padding:7px 14px;border-radius:100px;margin-bottom:22px;font-weight:600}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(240,185,11,.14)}
+  .badge-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .badge-row .badge{margin-bottom:0}
+  .ver-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.5px;color:var(--down);border:1px solid rgba(14,203,129,.35);background:rgba(14,203,129,.08);padding:7px 13px;border-radius:100px;font-weight:700}
+  .ver-tag .sparkle{width:5px;height:5px;border-radius:50%;background:var(--down);box-shadow:0 0 0 4px rgba(14,203,129,.15)}
+  .hero h1{font-size:48px;line-height:1.18;font-weight:800;letter-spacing:-.5px;margin-bottom:20px}
+  .hero h1 .g{background:linear-gradient(120deg,#ffe08a,var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:16px;color:var(--text-2);max-width:560px;margin-bottom:30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:20px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+
+  .hero-card{background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .hc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .hc-title{font-size:13px;color:var(--text-2)}
+  .hc-val{font-size:30px;font-weight:800;color:#fff;margin-top:2px}
+  .hc-val small{font-size:13px;color:var(--brand);font-weight:600;margin-left:6px}
+  .hc-pill{font-size:11px;background:var(--up-soft);border:1px solid rgba(246,70,93,.35);padding:5px 10px;border-radius:8px;color:#ff8a95;font-weight:700}
+  .chart{width:100%;height:170px;display:block;margin-top:6px}
+
+  /* ===== Stats ===== */
+  .stats{background:var(--bg-2);border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:26px 20px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .num{font-size:30px;font-weight:800;color:var(--brand);letter-spacing:-.5px}
+  .stat .num .sign{font-size:19px}
+  .stat .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+
+  /* ===== Section common ===== */
+  section{padding:80px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 42px}
+  .sec-head.left{text-align:left;margin-left:0}
+  .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--brand);margin-bottom:12px;text-transform:uppercase}
+  .sec-head h2{font-size:34px;font-weight:800;letter-spacing:-.5px;margin-bottom:14px;color:var(--text)}
+  .sec-head p{color:var(--muted);font-size:15px;line-height:1.8}
+
+  /* ===== About / 关于我们 ===== */
+  .about{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .about-text h3{font-size:26px;font-weight:800;margin-bottom:16px;line-height:1.4}
+  .about-text h3 em{font-style:normal;color:var(--brand)}
+  .about-text p{font-size:14.5px;color:var(--text-2);line-height:1.9;margin-bottom:14px}
+  .about-sig{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .about-sig .yrs{font-size:44px;font-weight:800;color:var(--brand);line-height:1}
+  .about-sig .yrs small{font-size:15px;color:var(--text-2);font-weight:600;margin-left:3px}
+  .about-sig .sig-txt{font-size:13px;color:var(--muted);line-height:1.6}
+  .adv-list{list-style:none;display:grid;gap:14px}
+  .adv-item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;gap:15px;transition:.25s}
+  .adv-item:hover{border-color:#3a4459;transform:translateX(3px)}
+  .adv-item .ico{width:44px;height:44px;border-radius:11px;background:rgba(240,185,11,.1);color:var(--brand);display:grid;place-items:center;flex:none}
+  .adv-item .ico svg{width:22px;height:22px}
+  .adv-item h4{font-size:15.5px;font-weight:800;margin-bottom:5px}
+  .adv-item p{font-size:12.5px;color:var(--muted);line-height:1.65}
+
+  /* ===== Services / 我们的服务 ===== */
+  .services{background:var(--bg)}
+  .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .service-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 22px;transition:.28s;position:relative;overflow:hidden}
+  .service-card:hover{transform:translateY(-5px);border-color:rgba(240,185,11,.4);box-shadow:var(--shadow)}
+  .service-card::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(240,185,11,.1),transparent 70%)}
+  .service-card .sico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#26304a,#1b2334);color:var(--brand);border:1px solid var(--line);margin-bottom:18px}
+  .service-card .sico svg{width:26px;height:26px}
+  .service-card .snum{position:absolute;right:20px;top:20px;font-size:34px;font-weight:800;color:rgba(255,255,255,.04)}
+  .service-card h4{font-size:18px;font-weight:800;margin-bottom:10px}
+  .service-card p{font-size:13px;color:var(--muted);line-height:1.75}
+  .service-card .slink{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:12.5px;color:var(--brand);font-weight:600;cursor:pointer}
+  .service-card .slink svg{width:14px;height:14px}
+
+  /* ===== Library toolbar ===== */
+  #eas{background:var(--bg-2);border-top:1px solid var(--line)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:26px}
+  .search-box{position:relative;flex:1;min-width:220px;max-width:360px}
+  .search-box input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 40px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:.2s}
+  .search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(240,185,11,.1)}
+  .search-box input::placeholder{color:var(--muted)}
+  .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+  .toolbar-right{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .select{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 14px;color:var(--text);font-size:13.5px;font-family:inherit;outline:none;cursor:pointer}
+  .select:focus{border-color:var(--brand)}
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+  .filter{background:var(--panel);border:1px solid var(--line);color:var(--text-2);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+  .filter:hover{border-color:var(--brand);color:var(--brand)}
+  .filter.active{background:var(--brand);color:#1a1404;border-color:var(--brand)}
+  .result-info{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .result-info b{color:var(--brand)}
+
+  /* ===== Cards ===== */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.28s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;cursor:pointer;position:relative}
+  .card:hover{transform:translateY(-6px);border-color:#3a4459;box-shadow:var(--shadow)}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--brand),transparent);opacity:0;transition:.28s}
+  .card:hover::before{opacity:.8}
+  .card.rec-card{border-color:rgba(240,185,11,.4)}
+  .rec-flag{position:absolute;right:14px;top:14px;z-index:2;font-size:10px;font-weight:800;color:#1a1404;background:linear-gradient(135deg,var(--brand-2),var(--brand));padding:4px 9px;border-radius:6px;letter-spacing:.5px}
+  .card-top{padding:22px 22px 16px;position:relative;overflow:hidden}
+  .card-top::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(240,185,11,.1),transparent 70%)}
+  .card-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+  .card-icon{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#26304a,#1b2334);color:var(--brand);border:1px solid var(--line)}
+  .card-icon svg{width:24px;height:24px}
+  .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .tag{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--panel-2);color:var(--text-2);border:1px solid var(--line-soft)}
+  .tag.gold{background:rgba(240,185,11,.1);color:var(--brand);border-color:rgba(240,185,11,.22)}
+  .card h3{font-size:18px;font-weight:800;margin-bottom:2px}
+  .card .en{font-size:10.5px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+  .card .desc{font-size:13px;color:var(--text-2);line-height:1.65;margin-top:12px;min-height:42px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .metric{padding:13px 6px;text-align:center;border-right:1px solid var(--line)}
+  .metric:last-child{border-right:none}
+  .metric .m-val{font-size:17px;font-weight:800;letter-spacing:-.3px}
+  .metric .m-val.up{color:var(--up)}
+  .metric .m-val.down{color:var(--down)}
+  .metric .m-lbl{font-size:10px;color:var(--muted);margin-top:2px}
+
+  .card-foot{padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+  .pair{font-size:12px;color:var(--muted);font-weight:500}
+  .pair b{color:var(--text-2)}
+  .card-price{text-align:right;line-height:1.15;display:flex;align-items:center;gap:8px}
+  .card-price .cp-val{font-size:19px;font-weight:800;color:var(--brand);letter-spacing:-.5px}
+  .card-price .cp-val small{font-size:12px}
+  .card-price .cp-tag{font-size:10px;color:var(--muted)}
+  .card-price .cp-go{color:var(--brand);display:flex;align-items:center}
+  .card-price .cp-go svg{width:15px;height:15px}
+
+  .empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted)}
+  .empty svg{width:52px;height:52px;margin-bottom:14px;opacity:.5}
+
+  /* ===== Pagination ===== */
+  .pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:36px;flex-wrap:wrap}
+  .pg{min-width:38px;height:38px;padding:0 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--text-2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;display:grid;place-items:center}
+  .pg:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+  .pg.active{background:var(--brand);color:#1a1404;border-color:var(--brand)}
+  .pg:disabled{opacity:.35;cursor:not-allowed}
+  .pg svg{width:16px;height:16px}
+
+  /* ===== Pricing / 选购方式 ===== */
+  .plans{background:var(--bg)}
+  .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto;align-items:stretch}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px 34px;position:relative;display:flex;flex-direction:column}
+  .plan.rec{background:linear-gradient(160deg,#1c2331,#151a26);border-color:rgba(240,185,11,.5);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .plan.rec::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 50% -8%,rgba(240,185,11,.14),transparent 70%);pointer-events:none;border-radius:18px}
+  .plan-ribbon{position:absolute;top:14px;right:18px;font-size:11px;font-weight:800;color:#1a1404;background:linear-gradient(135deg,var(--brand-2),var(--brand));padding:5px 11px;border-radius:100px;letter-spacing:1px}
+  .plan-tag{position:relative;font-size:12px;color:var(--brand);font-weight:700;letter-spacing:1px;margin-bottom:8px}
+  .plan h3{position:relative;font-size:23px;font-weight:800;margin-bottom:18px}
+  .plan-price{position:relative;display:flex;align-items:baseline;gap:4px;margin-bottom:8px}
+  .plan-price .cur{font-size:22px;color:var(--brand);font-weight:700}
+  .plan-price .val{font-size:54px;line-height:1;color:#fff;font-weight:800;letter-spacing:-2px}
+  .plan-price .unit{font-size:14px;color:var(--muted);margin-left:6px}
+  .plan-sub{position:relative;color:var(--muted);font-size:13px;margin-bottom:22px;min-height:38px;line-height:1.6}
+  .plan-sub .cmp{color:var(--down);font-weight:600}
+  .plan-feats{position:relative;list-style:none;display:grid;gap:12px;margin-bottom:28px}
+  .plan-feats li{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--text-2)}
+  .plan-feats svg{width:30px;height:30px;padding:7px;flex:none;color:var(--down);background:var(--down-soft);border:1px solid rgba(14,203,129,.22);border-radius:9px}
+  .plan.rec .plan-feats svg{color:var(--cta);background:rgba(255,214,10,.1);border-color:rgba(255,214,10,.25)}
+  .plan .btn{position:relative;margin-top:auto;width:100%}
+
+  /* ===== CTA ===== */
+  .cta-box{background:linear-gradient(120deg,#121826,#1a2233 60%,#242c1c);border:1px solid var(--line);border-radius:20px;padding:52px 40px;text-align:center;position:relative;overflow:hidden}
+  .cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%,rgba(240,185,11,.14),transparent 70%)}
+  .cta-box h2{position:relative;font-size:32px;font-weight:800;margin-bottom:12px}
+  .cta-box p{position:relative;color:var(--text-2);margin-bottom:26px;font-size:15px}
+
+  /* ===== Footer ===== */
+  footer{background:#080b10;border-top:1px solid var(--line);color:var(--muted);padding:48px 0 28px;font-size:13px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line)}
+  .foot-brand .logo{color:var(--text);margin-bottom:12px}
+  .foot-brand p{max-width:320px;line-height:1.8}
+  .foot-col h5{color:var(--text);font-size:14px;margin-bottom:14px}
+  .foot-col a{display:block;margin-bottom:9px;transition:.2s;cursor:pointer}
+  .foot-col a:hover{color:var(--brand)}
+  .disclaimer{margin-top:22px;padding:16px 18px;background:rgba(246,70,93,.07);border:1px solid rgba(246,70,93,.18);border-radius:10px;color:#b98b8f;font-size:12px;line-height:1.8}
+  .disclaimer b{color:#ff8a95}
+  .foot-bottom{text-align:center;margin-top:24px;font-size:12px}
+
+  /* ===== Floating contact ===== */
+  .fab{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+  .fab-btn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid rgba(240,185,11,.3);background:#181d29;color:var(--brand);box-shadow:var(--shadow);transition:.25s}
+  .fab-btn:hover{transform:scale(1.08);background:var(--brand);color:#1a1404}
+  .fab-btn svg{width:22px;height:22px}
+  .fab-label{position:absolute;right:62px;top:50%;transform:translateY(-50%);background:#181d29;border:1px solid var(--line);padding:6px 11px;border-radius:8px;font-size:12px;color:var(--text-2);white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+  .fab-btn:hover .fab-label{opacity:1}
+
+  /* ===== Modal ===== */
+  .modal-mask{position:fixed;inset:0;background:rgba(4,6,10,.78);backdrop-filter:blur(5px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto}
+  .modal-mask.open{display:flex;animation:fade .2s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:100%;max-width:820px;box-shadow:var(--shadow);animation:rise .3s cubic-bezier(.2,.7,.3,1);position:relative}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid var(--line)}
+  .modal-head h3{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px}
+  .modal-close{width:34px;height:34px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);color:var(--text-2);cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .modal-close:hover{color:var(--up);border-color:var(--up)}
+  .modal-close svg{width:18px;height:18px}
+  .modal-body{padding:26px}
+  .modal-foot{padding:18px 26px;border-top:1px solid var(--line);display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+  /* detail modal */
+  .detail-hero{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+  .detail-hero .card-icon{width:62px;height:62px;border-radius:14px}
+  .detail-hero .card-icon svg{width:32px;height:32px}
+  .detail-hero h2{font-size:26px;font-weight:800;margin-bottom:3px}
+  .detail-hero .en{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .detail-desc{font-size:14px;color:var(--text-2);line-height:1.8;margin-bottom:22px}
+  .detail-price{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(100deg,rgba(240,185,11,.1),rgba(240,185,11,.03));border:1px solid rgba(240,185,11,.25);border-radius:12px;padding:14px 18px;margin-bottom:22px}
+  .detail-price .dp-l b{font-size:26px;color:var(--brand);font-weight:800}
+  .detail-price .dp-l span{font-size:12.5px;color:var(--text-2);margin-left:8px}
+  .detail-price .dp-r{font-size:12px;color:var(--muted)}
+  .detail-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+  .dm{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .dm .v{font-size:23px;font-weight:800}
+  .dm .v.up{color:var(--up)} .dm .v.down{color:var(--down)} .dm .v.gold{color:var(--brand)}
+  .dm .l{font-size:11px;color:var(--muted);margin-top:3px}
+  .detail-section{margin-bottom:22px}
+  .detail-section h4{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text);display:flex;align-items:center;gap:8px}
+  .detail-section h4::before{content:"";width:3px;height:15px;background:var(--brand);border-radius:2px}
+  .chart-wrap{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .chart-wrap .chart{height:190px}
+  .bt-table{width:100%;border-collapse:collapse;font-size:13px}
+  .bt-table td{padding:10px 12px;border-bottom:1px solid var(--line-soft)}
+  .bt-table tr:last-child td{border-bottom:none}
+  .bt-table td:first-child{color:var(--muted)}
+  .bt-table td:last-child{text-align:right;font-weight:600;color:var(--text)}
+  .adv-list{list-style:none;display:grid;gap:9px}
+  .adv-list li{font-size:13.5px;color:var(--text-2);display:flex;gap:10px;align-items:flex-start;background:var(--bg-2);padding:11px 14px;border-radius:9px;border:1px solid var(--line-soft)}
+  .adv-list li svg{flex:none;width:17px;height:17px;color:var(--down);margin-top:2px}
+
+  /* admin modal */
+  .modal.admin{max-width:960px}
+  .admin-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .admin-table{width:100%;border-collapse:collapse;font-size:13px}
+  .admin-table th{text-align:left;padding:10px 12px;color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line)}
+  .admin-table td{padding:11px 12px;border-bottom:1px solid var(--line-soft)}
+  .admin-table tr:hover td{background:rgba(255,255,255,.02)}
+  .admin-table .nm{font-weight:600;color:var(--text)}
+  .admin-table .em{font-size:10.5px;color:var(--muted)}
+  .row-actions{display:flex;gap:6px}
+  .icon-btn{width:30px;height:30px;border-radius:7px;background:var(--panel-2);border:1px solid var(--line);color:var(--text-2);cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .icon-btn:hover{color:var(--brand);border-color:var(--brand)}
+  .icon-btn.del:hover{color:var(--up);border-color:var(--up)}
+  .icon-btn svg{width:15px;height:15px}
+  .admin-empty{text-align:center;padding:50px;color:var(--muted)}
+
+  /* editor form */
+  .modal.editor{max-width:760px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:12.5px;color:var(--text-2);font-weight:600}
+  .field label span{color:var(--up)}
+  .field input,.field select,.field textarea{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:11px 13px;color:var(--text);font-size:13.5px;font-family:inherit;outline:none;transition:.2s;width:100%}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(240,185,11,.09)}
+  .field textarea{resize:vertical;min-height:78px;line-height:1.6}
+  .field .hint{font-size:11px;color:var(--muted)}
+  .form-section-title{grid-column:1/-1;font-size:12px;color:var(--brand);font-weight:700;letter-spacing:1px;text-transform:uppercase;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+
+  /* import textarea */
+  .import-area{width:100%;height:260px;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:"SFMono-Regular",Consolas,monospace;font-size:12px;line-height:1.6;padding:14px;outline:none;resize:vertical}
+  .import-area:focus{border-color:var(--brand)}
+  .import-tip{font-size:12.5px;color:var(--text-2);line-height:1.8;margin-bottom:14px;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+  .import-tip code{background:rgba(240,185,11,.12);color:var(--brand);padding:1px 6px;border-radius:4px;font-size:11.5px}
+
+  /* contact modal */
+  .contact-card{text-align:center;padding:10px 0}
+  .contact-card .big-ico{width:66px;height:66px;border-radius:16px;background:rgba(240,185,11,.1);color:var(--brand);display:grid;place-items:center;margin:0 auto 18px}
+  .contact-card .big-ico svg{width:32px;height:32px}
+  .contact-card h3{font-size:22px;margin-bottom:8px}
+  .contact-card p{color:var(--text-2);font-size:14px;margin-bottom:24px}
+  .contact-methods{display:grid;gap:12px;text-align:left;max-width:420px;margin:0 auto}
+  .cm{display:flex;align-items:center;gap:14px;background:var(--bg-2);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+  .cm .ci{width:40px;height:40px;border-radius:9px;background:var(--panel-2);color:var(--brand);display:grid;place-items:center;flex:none}
+  .cm .ci svg{width:19px;height:19px}
+  .cm .ct b{display:block;font-size:13.5px;color:var(--text)}
+  .cm .ct span{font-size:12px;color:var(--muted)}
+
+  /* toast */
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1d2433;border:1px solid var(--line);color:var(--text);padding:12px 22px;border-radius:10px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow);z-index:300;opacity:0;pointer-events:none;transition:.3s;display:flex;align-items:center;gap:9px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast svg{width:18px;height:18px;color:var(--down)}
+  .toast.err svg{color:var(--up)}
+  .reveal{opacity:0;transform:translateY(22px);transition:.65s cubic-bezier(.2,.7,.3,1)}
+  .reveal.on{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    .hero-inner{grid-template-columns:1fr;gap:38px;padding:56px 0 64px}
+    .hero h1{font-size:40px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .service-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr;gap:34px}
+    .plan-grid{grid-template-columns:1fr}
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--panel);flex-direction:column;padding:20px;gap:18px;box-shadow:var(--shadow);border-bottom:1px solid var(--line)}
+    .nav-links.open{display:flex}
+    .menu-toggle{display:block}
+    .nav-ext .admin-link span{display:none}
+    .form-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .hero h1{font-size:31px}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .cards,.service-grid,.steps{grid-template-columns:1fr}
+    .steps::before{display:none}
+    .sec-head h2{font-size:27px}
+    .detail-metrics{grid-template-columns:repeat(2,1fr)}
+    .modal-mask{padding:16px 12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+      <span>EA宝库<small>QUANT VAULT</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">关于我们</a>
+      <a href="#services">我们的服务</a>
+      <a href="#eas">策略库</a>
+      <a href="#pricing">选购方式</a>
+      <label class="nav-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="navSearch" placeholder="搜索策略…" autocomplete="off"><kbd>/</kbd></label>
+      <a href="#eas" class="btn btn-nav">浏览策略库</a>
+    </nav>
+    <div class="nav-ext">
+      <span class="admin-link" id="adminEntry"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.6h.09A1.65 1.65 0 0010 3.09V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9v.09a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>管理后台</span></span>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="badge-row">
+        <span class="ver-tag"><span class="sparkle"></span>V6.0 全新版本现已上线</span>
+        <span class="badge"><span class="dot"></span>专业量化策略库 · 深耕 EA 行业多年</span>
+      </div>
+      <h1>让算法替你<span class="g">盯盘交易</span></h1>
+      <p class="lead">EA宝库专注量化自动交易策略（Expert Advisor）的研究、验证与服务。上百种成熟策略覆盖趋势、网格、剥头皮、套利等类型，同时提供策略定制、复刻、市面最新策略更新与推荐，帮每一位交易者找到适合自己的工具。</p>
+      <div class="hero-actions">
+        <a href="#eas" class="btn btn-cta">浏览策略库<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#services" class="btn btn-outline">了解我们的服务</a>
+      </div>
+      <div class="hero-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>所有策略数据均为历史回测结果，过往表现不代表未来收益</div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-top">
+        <div><div class="hc-title">策略库总览 · 持续更新中</div><div class="hc-val"><span id="heroCount">108</span><small>款策略</small></div></div>
+        <span class="hc-pill">▲ 平均年化 38.6%</span>
+      </div>
+      <svg class="chart" id="heroChart" viewBox="0 0 400 170" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="num"><span data-count="8">0</span><span class="sign"> 年</span></div><div class="lbl">深耕 EA 量化行业</div></div>
+      <div class="stat"><div class="num"><span class="sign">+</span><span id="statCount">0</span></div><div class="lbl">款成熟策略</div></div>
+      <div class="stat"><div class="num"><span data-count="2000">0</span><span class="sign">+</span></div><div class="lbl">服务交易者</div></div>
+      <div class="stat"><div class="num"><span data-count="3200">0</span><span class="sign">+</span></div><div class="lbl">累计策略回测</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT / 关于我们 ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="kicker">ABOUT US</span>
+        <h3>不止提供策略，<br>更提供<em>可验证的量化方法</em></h3>
+        <p>我们是专注 MetaTrader（MT4/MT5）自动交易策略的团队，从 2018 年起深耕 EA 量化行业，累计回测 3200+ 次，服务超过 2000 位交易者。每一套入库策略都要经过多年历史数据验证与多市场环境测试，数据集可复现、可追溯。</p>
+        <p>除了成熟的策略库，我们还提供从定制开发、策略复刻到市面最新策略跟踪与个性化推荐的一站式服务，让量化交易更简单、更透明。</p>
+        <div class="about-sig">
+          <div class="yrs">8<small>年</small></div>
+          <div class="sig-txt">专注 EA 策略研发<br>历经多轮牛熊市场检验</div>
+        </div>
+      </div>
+      <ul class="adv-list reveal">
+        <li class="adv-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div><h4>严苛回测验证</h4><p>多年历史数据回测，覆盖趋势、震荡与极端行情，数据可复现、可追溯。</p></div></li>
+        <li class="adv-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h4>风控优先设计</h4><p>内置止损、仓位控制与最大回撤保护，把资金安全放在收益之前。</p></div></li>
+        <li class="adv-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0115-6.7L21 8M3 22v-6h6M21 12a9 9 0 01-15 6.7L3 16"/></svg></div><div><h4>持续迭代更新</h4><p>跟踪市面最新策略与思路，定期为策略库补充新品、为老策略升级调参。</p></div></li>
+        <li class="adv-item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg></div><div><h4>长期技术支持</h4><p>提供安装配置指导与答疑，帮你把策略真正跑起来，而不是交付即结束。</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES / 我们的服务 ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">OUR SERVICES</span>
+      <h2>我们的服务</h2>
+      <p>从现成策略到专属定制，从复刻还原到最新策略跟踪，覆盖你量化交易的每一步。</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal"><span class="snum">01</span><div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17z"/></svg></div><h4>定制策略</h4><p>按你的品种、周期、风险偏好与交易思路，量身开发专属 EA，从需求沟通到回测验收全程跟进。</p><span class="slink contactOpen">咨询定制<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="service-card reveal"><span class="snum">02</span><div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 7h6v6H7z"/><path d="M21 9v10a2 2 0 01-2 2H9"/></svg></div><h4>策略复刻</h4><p>提供策略思路、图表或源码，帮你还原复刻同逻辑 EA，保留核心信号并做本土化参数优化。</p><span class="slink contactOpen">咨询复刻<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="service-card reveal"><span class="snum">03</span><div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div><h4>最新策略更新</h4><p>持续跟踪市面前沿策略与交易思路，第一时间验证并入库，让策略库保持新鲜、紧跟行情。</p><span class="slink contactOpen">了解更新<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="service-card reveal"><span class="snum">04</span><div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg></div><h4>策略推荐</h4><p>根据你的资金规模、风险承受能力与目标品种，从策略库中筛选并推荐最合适的组合方案。</p><span class="slink contactOpen">获取推荐<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDED / 推荐策略 ============ -->
+<section id="featured" style="padding-top:16px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">EDITOR'S PICKS</span>
+      <h2>推荐策略</h2>
+      <p>按综合表现精选的热门策略，点击卡片查看完整回测报告与详情。</p>
+    </div>
+    <div class="cards" id="featuredCards"></div>
+  </div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section id="eas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">EA LIBRARY</span>
+      <h2>策略库</h2>
+      <p>每款策略都标注核心指标与完整回测报告，下方为单独购买价格。点击卡片查看详情。</p>
+    </div>
+
+    <div class="toolbar reveal">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="搜索策略名称、品种、英文名…">
+      </div>
+      <div class="toolbar-right">
+        <select class="select" id="sortSelect">
+          <option value="default">默认排序</option>
+          <option value="ret">年化收益 ↓</option>
+          <option value="dd">最大回撤 ↑</option>
+          <option value="win">历史胜率 ↓</option>
+          <option value="new">最新收录</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="filter active" data-type="all">全部策略</button>
+      <button class="filter" data-type="trend">趋势跟踪</button>
+      <button class="filter" data-type="grid">网格策略</button>
+      <button class="filter" data-type="scalp">剥头皮</button>
+      <button class="filter" data-type="martin">马丁格尔</button>
+      <button class="filter" data-type="arb">套利策略</button>
+      <button class="filter" data-type="other">其他</button>
+    </div>
+
+    <div class="result-info reveal" id="resultInfo"></div>
+    <div class="cards" id="cards"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<!-- ============ PRICING / 选购方式 ============ -->
+<section class="plans" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">HOW TO GET</span>
+      <h2>选择适合你的方式</h2>
+      <p>可以只看中一款单独入手，也可以一次解锁整个策略库——怎么方便怎么来。</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan reveal">
+        <div class="plan-tag">按需选购</div>
+        <h3>单款策略</h3>
+        <div class="plan-price"><span class="cur">¥</span><span class="val" id="singlePriceVal">49</span><span class="unit">起 / 款</span></div>
+        <div class="plan-sub">只为需要的策略付费，不同策略按复杂度单独标价，点进详情即可获取。</div>
+        <ul class="plan-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>按需挑选，灵活入手</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>含完整回测与净值曲线</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>提供安装配置指导</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>单款终身使用</li>
+        </ul>
+        <a href="#eas" class="btn btn-outline">去挑一款</a>
+      </div>
+      <div class="plan rec reveal">
+        <span class="plan-ribbon">更划算</span>
+        <div class="plan-tag">全库解锁</div>
+        <h3>一次解锁整个策略库</h3>
+        <div class="plan-price"><span class="cur">¥</span><span class="val" id="priceVal">399</span><span class="unit">一次 / 全部</span></div>
+        <div class="plan-sub">逐个购买 100+ 款累计需数千元，<span class="cmp">全库解锁仅需 ¥<span id="cmpPrice">399</span></span>，平均每个策略不到 ¥4。</div>
+        <ul class="plan-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>现有全部策略永久使用</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>后续新增策略免费更新</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>完整回测报告与参数指导</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>终身技术支持与答疑</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>无订阅 · 无二次收费</li>
+        </ul>
+        <button class="btn btn-cta contactOpen">咨询全库解锁<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>有想法？聊聊你的策略需求</h2>
+      <p>无论是挑选现成策略、定制专属 EA、复刻策略，还是获取个性化推荐，都欢迎联系我们。</p>
+      <button class="btn btn-cta contactOpen">联系我们<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span>EA宝库<small>QUANT VAULT</small></span></a>
+        <p>专注量化自动交易策略的研究、验证与服务。上百款策略、定制开发、策略复刻、最新更新与个性化推荐，做你自己的算法交易宝库。</p>
+      </div>
+      <div class="foot-col"><h5>快速导航</h5><a href="#about">关于我们</a><a href="#services">我们的服务</a><a href="#eas">策略库</a><a href="#pricing">选购方式</a></div>
+      <div class="foot-col"><h5>服务</h5><a href="javascript:;" class="contactOpen">定制策略</a><a href="javascript:;" class="contactOpen">策略复刻</a><a href="javascript:;" class="contactOpen">策略推荐</a><a href="javascript:;" class="contactOpen">联系我们</a></div>
+      <div class="foot-col"><h5>其他</h5><a href="javascript:;" id="adminEntry2">管理后台</a><a href="#featured">推荐策略</a><a href="#pricing">全库解锁</a></div>
+    </div>
+    <div class="disclaimer"><b>风险提示：</b>本站展示的所有 EA 策略数据均基于历史回测，历史表现不代表未来收益。外汇及差价合约交易具有高杠杆风险，可能导致本金全部损失。本站内容仅供技术研究与学习参考，不构成任何投资建议。请根据自身风险承受能力审慎决策，理性交易。</div>
+    <div class="foot-bottom">© 2026 EA宝库 · Quant Vault. 保留所有权利。</div>
+  </div>
+</footer>
+
+<!-- ============ FAB ============ -->
+<div class="fab">
+  <div class="fab-btn contactOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="fab-label">联系我们</span></div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-mask" id="detailModal"><div class="modal" id="detailModalBox"></div></div>
+
+<div class="modal-mask" id="adminModal">
+  <div class="modal admin">
+    <div class="modal-head"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4"/></svg>作品管理后台</h3><button class="modal-close" data-close="adminModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <div class="admin-bar">
+        <button class="btn btn-brand btn-sm" id="addNewBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>新增作品</button>
+        <button class="btn btn-ghost btn-sm" id="batchImportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>批量导入</button>
+        <button class="btn btn-ghost btn-sm" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>导出备份</button>
+        <button class="btn btn-ghost btn-sm" id="importFileBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 8l5-5 5 5M12 3v12"/></svg>导入文件</button>
+        <button class="btn btn-danger btn-sm" id="clearAllBtn" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>清空</button>
+      </div>
+      <div id="adminListWrap"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="editorModal">
+  <div class="modal editor">
+    <div class="modal-head"><h3 id="editorTitle">新增作品</h3><button class="modal-close" data-close="editorModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <form id="editorForm">
+        <input type="hidden" id="f_id">
+        <div class="form-grid">
+          <div class="field"><label>作品名称 <span>*</span></label><input id="f_name" required placeholder="如：黄金猎手"></div>
+          <div class="field"><label>英文名</label><input id="f_en" placeholder="XAU Hunter Pro"></div>
+          <div class="field"><label>策略类型</label><select id="f_type"><option value="trend">趋势跟踪</option><option value="grid">网格策略</option><option value="scalp">剥头皮</option><option value="martin">马丁格尔</option><option value="arb">套利策略</option><option value="other">其他</option></select></div>
+          <div class="field"><label>风险等级</label><select id="f_risk"><option value="low">低风险</option><option value="mid">中风险</option><option value="high">高风险</option></select></div>
+          <div class="field full"><label>作品简介</label><textarea id="f_desc" placeholder="一句话介绍策略的核心逻辑与适用场景"></textarea></div>
+
+          <div class="form-section-title">定价与核心指标</div>
+          <div class="field"><label>单款售价 (元)</label><input id="f_price" type="number" step="1" placeholder="49"></div>
+          <div class="field"><label>是否推荐</label><select id="f_featured"><option value="no">否</option><option value="yes">是</option></select></div>
+          <div class="field"><label>年化收益 (%)</label><input id="f_ret" type="number" step="0.1" placeholder="42.6"></div>
+          <div class="field"><label>最大回撤 (%)</label><input id="f_dd" type="number" step="0.1" placeholder="8.3"></div>
+          <div class="field"><label>历史胜率 (%)</label><input id="f_win" type="number" step="0.1" placeholder="76"></div>
+          <div class="field"><label>盈利因子 PF</label><input id="f_pf" type="number" step="0.01" placeholder="2.31"></div>
+
+          <div class="form-section-title">回测详情</div>
+          <div class="field"><label>适用品种</label><input id="f_pair" placeholder="XAUUSD / EURUSD"></div>
+          <div class="field"><label>适用周期</label><input id="f_tf" placeholder="H1 / M15"></div>
+          <div class="field"><label>回测周期</label><input id="f_period" placeholder="2020.01 - 2025.12"></div>
+          <div class="field"><label>交易次数</label><input id="f_trades" type="number" placeholder="1248"></div>
+          <div class="field"><label>初始资金 ($)</label><input id="f_initial" type="number" placeholder="10000"></div>
+          <div class="field"><label>最终资金 ($)</label><input id="f_final" type="number" placeholder="54260"></div>
+          <div class="field"><label>版本</label><input id="f_version" placeholder="v2.1"></div>
+          <div class="field"><label>收录日期</label><input id="f_updated" type="date"></div>
+
+          <div class="field full"><label>核心优势（每行一条）</label><textarea id="f_adv" placeholder="多周期趋势共振确认&#10;动态追踪止损保护利润&#10;震荡行情自动规避"></textarea></div>
+          <div class="field full"><label>净值曲线数据（逗号分隔的数字，建议 10-30 个）</label><textarea id="f_curve" placeholder="100,102,105,103,110,118,115,126,134,142"></textarea><span class="hint">留空则自动生成一条基于年化收益的曲线</span></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-close="editorModal">取消</button><button class="btn btn-brand" id="saveEditorBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>保存作品</button></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="importModal">
+  <div class="modal">
+    <div class="modal-head"><h3>批量导入作品</h3><button class="modal-close" data-close="importModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <div class="import-tip">粘贴 <code>JSON 数组</code> 到下方，可一次导入上百个作品。每个作品最少只需 <code>name</code> 字段，其余留空会自动补全（含默认单价）。导入方式：追加到现有作品之后。字段与导出备份格式一致。</div>
+      <textarea class="import-area" id="importText" placeholder='[{"name":"黄金猎手","en":"XAU Hunter","type":"trend","ret":42.6,"dd":8.3,"win":76,"price":59,"pair":"XAUUSD"},{"name":"网格大师","type":"grid","ret":31.8,"price":49}]'></textarea>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-close="importModal">取消</button><button class="btn btn-ghost" id="fillSampleBtn">填入示例</button><button class="btn btn-brand" id="doImportBtn">确认导入</button></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="contactModal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-head"><h3>联系我们</h3><button class="modal-close" data-close="contactModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <div class="contact-card">
+        <div class="big-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>聊聊你的策略需求</h3>
+        <p>咨询单款策略、全库解锁，或定制 / 复刻专属 EA，通过以下方式联系我们。</p>
+        <div class="contact-methods" id="contactMethods"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg"></span></div>
+
+<script>
+/* ============================================================
+   EA宝库 · 应用逻辑
+   数据持久化：localStorage；支持批量导入导出；前台搜索/筛选/排序/分页/详情/推荐
+   ============================================================ */
+
+/* ---------- 图标 ---------- */
+const ICONS = {
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  grid:'<path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  scalp:'<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+  martin:'<path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="6"/>',
+  arb:'<path d="M8 7h10l-3-3M16 17H6l3 3"/><path d="M4 12h16"/>',
+  other:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'
+};
+const TYPE_NAME = {trend:'趋势跟踪',grid:'网格策略',scalp:'剥头皮',martin:'马丁格尔',arb:'套利策略',other:'其他'};
+const RISK_NAME = {low:'低风险',mid:'中风险',high:'高风险'};
+function iconSvg(type){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[type]||ICONS.other)+'</svg>';}
+function checkSvg(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';}
+
+/* ---------- 默认种子数据 ---------- */
+function genCurve(ret,seed){
+  const n=20, out=[]; let v=100;
+  for(let i=0;i<n;i++){
+    const wave=Math.sin((i+seed)*0.7)*2.2;
+    const drift=ret/n*(1+Math.sin(i*0.5)*0.3);
+    v=Math.max(80, v+drift+(i%4===0?wave:0));
+    out.push(Math.round(v*10)/10);
+  }
+  return out;
+}
+const SEED = [
+  {id:'seed1',name:'黄金猎手',en:'XAU Hunter Pro',type:'trend',risk:'mid',desc:'专为黄金（XAUUSD）打造的趋势跟踪策略，结合多周期均线共振与动量过滤，精准捕捉单边行情。',ret:42.6,dd:8.3,win:76,pf:2.31,price:59,featured:true,pair:'XAUUSD',tf:'H1',period:'2020.01 - 2025.12',trades:1248,initial:10000,final:54260,version:'v2.1',updated:'2025-12',adv:['多周期趋势共振确认','动态追踪止损保护利润','震荡行情自动规避'],curve:genCurve(42.6,1)},
+  {id:'seed2',name:'网格大师',en:'Grid Master Pro',type:'grid',risk:'mid',desc:'适用于震荡行情的智能网格策略，自动布设买卖网格，双向收割波动收益，配合智能加仓与减仓。',ret:31.8,dd:12.5,win:89,pf:1.86,price:49,featured:true,pair:'EURUSD',tf:'M15',period:'2019.06 - 2025.12',trades:3820,initial:10000,final:41800,version:'v3.0',updated:'2025-11',adv:['自适应网格间距调节','双向网格捕捉震荡','突破预警自动平仓'],curve:genCurve(31.8,2)},
+  {id:'seed3',name:'闪电剥头皮',en:'Swift Scalper',type:'scalp',risk:'high',desc:'高频短线剥头皮策略，快速捕捉微小价格波动，积小胜为大胜，适合低点差账户运行。',ret:55.2,dd:15.7,win:68,pf:1.64,price:79,featured:true,pair:'GBPUSD',tf:'M1',period:'2021.01 - 2025.12',trades:9650,initial:10000,final:65520,version:'v1.8',updated:'2025-12',adv:['毫秒级快速进出场','点差与滑点智能过滤','高波动时段自动降频'],curve:genCurve(55.2,3)},
+  {id:'seed4',name:'智能马丁',en:'Smart Martingale',type:'martin',risk:'high',desc:'改良版马丁格尔策略，加入趋势过滤与仓位上限控制，在可逆震荡中稳定摊平成本。',ret:48.9,dd:22.4,win:82,pf:1.52,price:69,featured:false,pair:'EURGBP',tf:'M30',period:'2020.03 - 2025.12',trades:2140,initial:10000,final:58900,version:'v2.4',updated:'2025-10',adv:['趋势过滤避免逆势加仓','严格仓位与层数上限','净值保护自动终止'],curve:genCurve(48.9,4)},
+  {id:'seed5',name:'趋势先锋',en:'Trend Pioneer',type:'trend',risk:'low',desc:'稳健型趋势策略，多重技术指标交叉验证，只在高确定性信号出现时入场，追求稳定复利增长。',ret:38.4,dd:9.6,win:71,pf:2.05,price:45,featured:false,pair:'USDJPY',tf:'H4',period:'2018.01 - 2025.12',trades:860,initial:10000,final:48300,version:'v2.0',updated:'2025-09',adv:['多重指标交叉验证','高确定性信号过滤','阶梯式移动止盈'],curve:genCurve(38.4,5)},
+  {id:'seed6',name:'套利精灵',en:'Arbitrage Elite',type:'arb',risk:'low',desc:'捕捉关联货币对之间的价格偏差，通过同时双向开仓锁定价差，市场中性运行，回撤极低。',ret:26.7,dd:5.2,win:91,pf:2.68,price:55,featured:false,pair:'多品种',tf:'M5',period:'2019.09 - 2025.12',trades:5280,initial:10000,final:32680,version:'v1.5',updated:'2025-08',adv:['市场中性双向对冲','相关性实时动态监测','低回撤稳定收益'],curve:genCurve(26.7,6)}
+];
+
+/* ============================================================
+   站点配置 —— 单款默认价 / 全库解锁价 / 策略数 / 联系方式 都在这里改
+   ============================================================ */
+const SITE = {
+  singlePrice: 49,       // 单款默认价（元）
+  unlockPrice: '399',    // 全库解锁价（元）
+  strategyCount: 108     // 对外宣传的策略总数（展示用）
+};
+
+/* ---------- 联系方式（可在此修改） ---------- */
+const CONTACTS = [
+  {icon:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',title:'在线客服',sub:'工作时间 09:00 - 22:00'},
+  {icon:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/>',title:'service@eavault.example',sub:'邮件咨询'},
+  {icon:'<path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>',title:'微信：EAbaoku666',sub:'添加请备注来意'}
+];
+
+/* ---------- 存储层 ---------- */
+const STORE_KEY='ea_vault_data_v2';
+let DATA = [];
+function loadData(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    if(raw){const arr=JSON.parse(raw);if(Array.isArray(arr)){DATA=arr;return;}}
+  }catch(e){}
+  DATA=JSON.parse(JSON.stringify(SEED));
+  saveData();
+}
+function saveData(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(DATA));}catch(e){toast('存储失败，可能空间不足',true);}
+}
+function uid(){return 'ea'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+/* ---------- 工具 ---------- */
+function toast(msg,err){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.toggle('err',!!err);t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function fmtNum(n){return (n||0).toLocaleString('en-US');}
+function priceOf(e){return (e.price!==undefined&&e.price!==''&&e.price!==null)?e.price:SITE.singlePrice;}
+function isFeatured(e){return e.featured===true||e.featured==='yes'||e.featured==='true'||e.featured===1;}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function makeChart(curve,w=400,h=170){
+  if(!curve||!curve.length) curve=genCurve(20,1);
+  const min=Math.min(...curve),max=Math.max(...curve),span=(max-min)||1;
+  const pad=12, innerH=h-pad*2;
+  const pts=curve.map((v,i)=>{
+    const x=(i/(curve.length-1))*w;
+    const y=pad+innerH-((v-min)/span)*innerH;
+    return [x,y];
+  });
+  const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area='M0,'+h+' L'+line.replace(/ /g,' L')+' L'+w+','+h+' Z';
+  const up=curve[curve.length-1]>=curve[0];
+  const col=up?'#f6465d':'#0ecb81';
+  return '<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+col+'" stop-opacity=".35"/><stop offset="100%" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>'+
+    '<g stroke="rgba(255,255,255,.05)" stroke-width="1"><line x1="0" y1="'+(h/3)+'" x2="'+w+'" y2="'+(h/3)+'"/><line x1="0" y1="'+(h*2/3)+'" x2="'+w+'" y2="'+(h*2/3)+'"/></g>'+
+    '<path d="'+area+'" fill="url(#cg)"/>'+
+    '<polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+
+    '<circle cx="'+pts[pts.length-1][0].toFixed(1)+'" cy="'+pts[pts.length-1][1].toFixed(1)+'" r="4" fill="#fff" stroke="'+col+'" stroke-width="2"/>';
+}
+
+/* ---------- 前台状态 ---------- */
+const PAGE_SIZE=9;
+let state={type:'all',search:'',sort:'default',page:1};
+
+function getFiltered(){
+  let arr=DATA.slice();
+  if(state.type!=='all') arr=arr.filter(e=>(e.type||'other')===state.type);
+  if(state.search){
+    const q=state.search.toLowerCase();
+    arr=arr.filter(e=>((e.name||'')+' '+(e.en||'')+' '+(e.pair||'')+' '+(e.desc||'')).toLowerCase().includes(q));
+  }
+  switch(state.sort){
+    case 'ret': arr.sort((a,b)=>(+b.ret||0)-(+a.ret||0));break;
+    case 'dd': arr.sort((a,b)=>(+a.dd||0)-(+b.dd||0));break;
+    case 'win': arr.sort((a,b)=>(+b.win||0)-(+a.win||0));break;
+    case 'new': arr.sort((a,b)=>String(b.updated||'').localeCompare(String(a.updated||'')));break;
+  }
+  return arr;
+}
+function renderCards(){
+  const arr=getFiltered();
+  const total=arr.length;
+  const pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+  if(state.page>pages) state.page=pages;
+  const start=(state.page-1)*PAGE_SIZE;
+  const slice=arr.slice(start,start+PAGE_SIZE);
+  const box=document.getElementById('cards');
+  document.getElementById('resultInfo').innerHTML='共找到 <b>'+total+'</b> 个策略'+(state.search?'（关键词：'+escapeHtml(state.search)+'）':'');
+  if(!slice.length){
+    box.innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><div>没有匹配的策略，换个条件试试</div></div>';
+  }else{
+    box.innerHTML=slice.map(e=>cardHtml(e)).join('');
+  }
+  renderPagination(pages,total);
+  document.getElementById('statCount').textContent=SITE.strategyCount;
+  observeReveal();
+}
+function renderFeatured(){
+  const box=document.getElementById('featuredCards');
+  let arr=DATA.filter(isFeatured);
+  if(arr.length<3) arr=DATA.slice().sort((a,b)=>(+b.ret||0)-(+a.ret||0));
+  arr=arr.slice(0,3);
+  box.innerHTML=arr.length?arr.map(e=>cardHtml(e,true)).join(''):'';
+  observeReveal();
+}
+function cardHtml(e,rec){
+  const ret=fmtNum(e.ret),dd=fmtNum(e.dd),win=fmtNum(e.win);
+  const price=priceOf(e);
+  const flag=(rec||isFeatured(e))?'<span class="rec-flag">推荐</span>':'';
+  return '<article class="card reveal'+((rec||isFeatured(e))?' rec-card':'')+'" data-id="'+e.id+'">'+
+    flag+
+    '<div class="card-top"><div class="card-head"><div class="card-icon">'+iconSvg(e.type)+'</div><div><div class="tag-row"><span class="tag gold">'+(TYPE_NAME[e.type]||'其他')+'</span><span class="tag">'+(e.pair||'—')+'</span></div><h3>'+escapeHtml(e.name||'未命名')+'</h3><div class="en">'+escapeHtml(e.en||'')+'</div></div></div>'+
+    '<p class="desc">'+escapeHtml(e.desc||'暂无介绍')+'</p></div>'+
+    '<div class="metrics"><div class="metric"><div class="m-val up">'+ret+'%</div><div class="m-lbl">年化收益</div></div><div class="metric"><div class="m-val down">'+dd+'%</div><div class="m-lbl">最大回撤</div></div><div class="metric"><div class="m-val">'+win+'%</div><div class="m-lbl">历史胜率</div></div></div>'+
+    '<div class="card-foot"><span class="pair">周期 <b>'+escapeHtml(e.tf||'—')+'</b> · PF <b>'+fmtNum(e.pf||'—')+'</b></span>'+
+      '<span class="card-price"><span class="cp-val"><small>¥</small>'+fmtNum(price)+'</span><span class="cp-tag">单款</span><span class="cp-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>'+
+  '</article>';
+}
+function renderPagination(pages,total){
+  const p=document.getElementById('pagination');
+  if(total<=PAGE_SIZE){p.innerHTML='';return;}
+  let h='<button class="pg" data-p="'+(state.page-1)+'" '+(state.page===1?'disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>';
+  for(let i=1;i<=pages;i++){
+    if(pages>7 && i>2 && i<pages-1 && Math.abs(i-state.page)>1){
+      if(i===3||i===pages-2) h+='<span style="color:var(--muted);padding:0 4px">…</span>';
+      continue;
+    }
+    h+='<button class="pg '+(i===state.page?'active':'')+'" data-p="'+i+'">'+i+'</button>';
+  }
+  h+='<button class="pg" data-p="'+(state.page+1)+'" '+(state.page===pages?'disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>';
+  p.innerHTML=h;
+}
+
+/* ---------- 详情 ---------- */
+function openDetail(id){
+  const e=DATA.find(x=>x.id===id); if(!e)return;
+  const adv=(e.adv&&e.adv.length)?e.adv:['暂无优势说明'];
+  const price=priceOf(e);
+  const html=
+    '<div class="modal-head"><h3>策略详情</h3><button class="modal-close" data-close="detailModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>'+
+    '<div class="modal-body">'+
+      '<div class="detail-hero"><div class="card-icon">'+iconSvg(e.type)+'</div><div><div class="tag-row"><span class="tag gold">'+(TYPE_NAME[e.type]||'其他')+'</span><span class="tag">'+(RISK_NAME[e.risk]||'—')+'</span><span class="tag">'+(e.version||'')+'</span></div><h2>'+escapeHtml(e.name||'未命名')+'</h2><div class="en">'+escapeHtml(e.en||'')+'</div></div></div>'+
+      '<div class="detail-desc">'+escapeHtml(e.desc||'暂无介绍')+'</div>'+
+      '<div class="detail-price"><div class="dp-l"><b>¥'+fmtNum(price)+'</b><span>单款售价 · 含完整回测报告</span></div><div class="dp-r">需要全库解锁可联系咨询</div></div>'+
+      '<div class="detail-metrics"><div class="dm"><div class="v up">'+fmtNum(e.ret)+'%</div><div class="l">年化收益</div></div><div class="dm"><div class="v down">'+fmtNum(e.dd)+'%</div><div class="l">最大回撤</div></div><div class="dm"><div class="v gold">'+fmtNum(e.win)+'%</div><div class="l">历史胜率</div></div><div class="dm"><div class="v">'+fmtNum(e.pf||'—')+'</div><div class="l">盈利因子 PF</div></div></div>'+
+      '<div class="detail-section"><h4>净值曲线</h4><div class="chart-wrap"><svg class="chart" viewBox="0 0 400 170" preserveAspectRatio="none">'+makeChart(e.curve)+'</svg></div></div>'+
+      '<div class="detail-section"><h4>回测报告</h4><table class="bt-table">'+
+        '<tr><td>回测周期</td><td>'+escapeHtml(e.period||'—')+'</td></tr>'+
+        '<tr><td>适用品种</td><td>'+escapeHtml(e.pair||'—')+' · '+escapeHtml(e.tf||'—')+'</td></tr>'+
+        '<tr><td>初始资金</td><td>$'+fmtNum(e.initial)+'</td></tr>'+
+        '<tr><td>最终资金</td><td>$'+fmtNum(e.final)+'</td></tr>'+
+        '<tr><td>净利润</td><td>$'+fmtNum((+e.final||0)-(+e.initial||0))+'</td></tr>'+
+        '<tr><td>交易次数</td><td>'+fmtNum(e.trades)+'</td></tr>'+
+      '</table></div>'+
+      '<div class="detail-section"><h4>核心优势</h4><ul class="adv-list">'+adv.map(a=>'<li>'+checkSvg()+'<span>'+escapeHtml(a)+'</span></li>').join('')+'</ul></div>'+
+    '</div>'+
+    '<div class="modal-foot"><button class="btn btn-ghost" data-close="detailModal">关闭</button><button class="btn btn-brand contactOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>获取此策略</button></div>';
+  document.getElementById('detailModalBox').innerHTML=html;
+  openModal('detailModal');
+}
+
+/* ---------- 转义 ---------- */
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ---------- 管理后台 ---------- */
+function renderAdmin(){
+  const wrap=document.getElementById('adminListWrap');
+  if(!DATA.length){wrap.innerHTML='<div class="admin-empty">还没有作品，点击「新增作品」或「批量导入」开始添加。</div>';return;}
+  wrap.innerHTML='<table class="admin-table"><thead><tr><th>作品</th><th>类型</th><th>收益</th><th>回撤</th><th>单价</th><th>推荐</th><th>操作</th></tr></thead><tbody>'+
+    DATA.map(e=>'<tr><td><div class="nm">'+escapeHtml(e.name||'未命名')+'</div><div class="em">'+escapeHtml(e.en||'')+'</div></td>'+
+      '<td>'+(TYPE_NAME[e.type]||'其他')+'</td><td style="color:var(--up)">'+fmtNum(e.ret)+'%</td><td style="color:var(--down)">'+fmtNum(e.dd)+'%</td>'+
+      '<td style="color:var(--brand);font-weight:700">¥'+fmtNum(priceOf(e))+'</td><td>'+(isFeatured(e)?'<span style="color:var(--brand)">★</span>':'—')+'</td>'+
+      '<td><div class="row-actions"><button class="icon-btn" data-edit="'+e.id+'" title="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>'+
+      '<button class="icon-btn del" data-del="'+e.id+'" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg></button></div></td></tr>').join('')+
+    '</tbody></table>';
+}
+
+const FORM_MAP={name:'f_name',en:'f_en',type:'f_type',risk:'f_risk',desc:'f_desc',price:'f_price',ret:'f_ret',dd:'f_dd',win:'f_win',pf:'f_pf',pair:'f_pair',tf:'f_tf',period:'f_period',trades:'f_trades',initial:'f_initial',final:'f_final',version:'f_version',updated:'f_updated'};
+function openEditor(id){
+  const e=id?DATA.find(x=>x.id===id):null;
+  document.getElementById('editorTitle').textContent=e?'编辑作品':'新增作品';
+  document.getElementById('f_id').value=e?e.id:'';
+  Object.entries(FORM_MAP).forEach(([k,el])=>{document.getElementById(el).value=e?(e[k]!=null?e[k]:''):'';});
+  document.getElementById('f_featured').value=e&&isFeatured(e)?'yes':'no';
+  document.getElementById('f_adv').value=e&&e.adv?e.adv.join('\n'):'';
+  document.getElementById('f_curve').value=e&&e.curve?e.curve.join(','):'';
+  if(!e){document.getElementById('f_type').value='trend';document.getElementById('f_risk').value='mid';document.getElementById('f_price').value=SITE.singlePrice;}
+  openModal('editorModal');
+}
+function saveEditor(){
+  const name=document.getElementById('f_name').value.trim();
+  if(!name){toast('请填写作品名称',true);document.getElementById('f_name').focus();return;}
+  const id=document.getElementById('f_id').value;
+  const obj={id:id||uid()};
+  Object.entries(FORM_MAP).forEach(([k,el])=>{
+    const raw=document.getElementById(el).value.trim();
+    if(['price','ret','dd','win','pf','trades','initial','final'].includes(k)) obj[k]=raw===''?(k==='price'?SITE.singlePrice:0):Number(raw);
+    else obj[k]=raw;
+  });
+  obj.featured=document.getElementById('f_featured').value==='yes';
+  obj.adv=document.getElementById('f_adv').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const cv=document.getElementById('f_curve').value.trim();
+  obj.curve=cv?cv.split(/[,，]/).map(s=>Number(s.trim())).filter(n=>!isNaN(n)):genCurve(+obj.ret||20,Math.floor(Math.random()*10));
+  if(id){const i=DATA.findIndex(x=>x.id===id);if(i>=0)DATA[i]=obj;}
+  else DATA.unshift(obj);
+  saveData();closeModal('editorModal');renderAll();toast(id?'作品已更新':'作品已添加');
+}
+
+/* ---------- 导入导出 ---------- */
+function normalizeImport(raw){
+  return raw.map(o=>{
+    const type=TYPE_NAME[o.type]?o.type:'trend';
+    const ret=Number(o.ret)||0;
+    return {
+      id:uid(),name:String(o.name||'未命名'),en:String(o.en||''),
+      type, risk:RISK_NAME[o.risk]?o.risk:'mid',
+      desc:String(o.desc||''),ret,dd:Number(o.dd)||0,win:Number(o.win)||0,pf:Number(o.pf)||0,
+      price:(o.price!==undefined&&o.price!==''&&!isNaN(Number(o.price)))?Number(o.price):SITE.singlePrice,
+      featured:(o.featured===true||o.featured==='yes'||o.featured==='true'||o.featured===1),
+      pair:String(o.pair||''),tf:String(o.tf||''),period:String(o.period||''),
+      trades:Number(o.trades)||0,initial:Number(o.initial)||0,final:Number(o.final)||0,
+      version:String(o.version||''),updated:String(o.updated||new Date().toISOString().slice(0,10)),
+      adv:Array.isArray(o.adv)?o.adv.map(String):(o.adv?String(o.adv).split(/[,，\n]/).map(s=>s.trim()).filter(Boolean):[]),
+      curve:Array.isArray(o.curve)&&o.curve.length?o.curve.map(Number).filter(n=>!isNaN(n)):genCurve(ret,Math.floor(Math.random()*10))
+    };
+  });
+}
+function doImport(text){
+  let arr;
+  try{arr=JSON.parse(text);}catch(e){toast('JSON 格式错误，请检查',true);return;}
+  if(!Array.isArray(arr)){toast('请提供 JSON 数组',true);return;}
+  if(!arr.length){toast('数组为空',true);return;}
+  const add=normalizeImport(arr);
+  DATA=DATA.concat(add);saveData();renderAll();closeModal('importModal');
+  document.getElementById('importText').value='';
+  toast('成功导入 '+add.length+' 个作品');
+}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(DATA,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='ea-vault-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('备份已导出');
+}
+
+/* ---------- 事件绑定 ---------- */
+function bindEvents(){
+  window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10));
+  document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+  // 关闭按钮（事件委托，兼容动态注入内容）
+  document.addEventListener('click',ev=>{const c=ev.target.closest('[data-close]');if(c)closeModal(c.dataset.close);});
+  document.querySelectorAll('.modal-mask').forEach(m=>m.addEventListener('click',ev=>{if(ev.target===m)closeModal(m.id);}));
+  // 搜索（策略库内 + 导航常驻搜索，双向同步）
+  const mainSearch=document.getElementById('searchInput');
+  const navSearch=document.getElementById('navSearch');
+  const doSearch=v=>{state.search=v.trim();state.page=1;renderCards();};
+  mainSearch.addEventListener('input',ev=>{doSearch(ev.target.value);if(navSearch)navSearch.value=ev.target.value;});
+  if(navSearch){
+    navSearch.addEventListener('input',ev=>{doSearch(ev.target.value);mainSearch.value=ev.target.value;});
+    navSearch.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();navSearch.blur();document.getElementById('eas').scrollIntoView({behavior:'smooth',block:'start'});}});
+    // 按 "/" 快速聚焦搜索框
+    document.addEventListener('keydown',ev=>{
+      if(ev.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ev.preventDefault();navSearch.focus();}
+    });
+  }
+  // 排序
+  document.getElementById('sortSelect').addEventListener('change',ev=>{state.sort=ev.target.value;state.page=1;renderCards();});
+  // 筛选
+  document.getElementById('filters').addEventListener('click',ev=>{
+    const b=ev.target.closest('.filter');if(!b)return;
+    document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');state.type=b.dataset.type;state.page=1;renderCards();
+  });
+  // 卡片点击 -> 详情（委托，覆盖策略库与推荐区）
+  document.addEventListener('click',ev=>{
+    const c=ev.target.closest('.card[data-id]');if(c)openDetail(c.dataset.id);
+  });
+  // 分页
+  document.getElementById('pagination').addEventListener('click',ev=>{
+    const b=ev.target.closest('.pg');if(!b||b.disabled)return;
+    state.page=+b.dataset.p;renderCards();document.getElementById('eas').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  // 联系入口（事件委托，覆盖动态详情按钮）
+  document.addEventListener('click',ev=>{
+    if(ev.target.closest('.contactOpen')){
+      document.getElementById('contactMethods').innerHTML=CONTACTS.map(c=>'<div class="cm"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+c.icon+'</svg></div><div class="ct"><b>'+escapeHtml(c.title)+'</b><span>'+escapeHtml(c.sub)+'</span></div></div>').join('');
+      openModal('contactModal');
+    }
+  });
+  // 管理入口
+  ['adminEntry','adminEntry2'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{renderAdmin();openModal('adminModal');}));
+  document.getElementById('addNewBtn').addEventListener('click',()=>openEditor(null));
+  document.getElementById('saveEditorBtn').addEventListener('click',saveEditor);
+  // 管理列表操作（委托）
+  document.getElementById('adminListWrap').addEventListener('click',ev=>{
+    const ed=ev.target.closest('[data-edit]');if(ed){openEditor(ed.dataset.edit);return;}
+    const dl=ev.target.closest('[data-del]');
+    if(dl){const id=dl.dataset.del;const e=DATA.find(x=>x.id===id);if(confirm('确定删除「'+(e?e.name:'该作品')+'」？')){DATA=DATA.filter(x=>x.id!==id);saveData();renderAll();renderAdmin();toast('已删除');}}
+  });
+  // 批量导入
+  document.getElementById('batchImportBtn').addEventListener('click',()=>openModal('importModal'));
+  document.getElementById('fillSampleBtn').addEventListener('click',()=>{
+    document.getElementById('importText').value=JSON.stringify([
+      {name:'示例·震荡王者',en:'Range King',type:'grid',risk:'low',ret:29.5,dd:7.2,win:85,price:49,pair:'EURUSD',tf:'M15',adv:['自适应网格','严格止损']},
+      {name:'示例·突破先锋',en:'Breakout Pioneer',type:'trend',risk:'mid',ret:36.2,dd:10.5,win:70,price:59,pair:'USDJPY',tf:'H4',featured:true}
+    ],null,2);
+  });
+  document.getElementById('doImportBtn').addEventListener('click',()=>doImport(document.getElementById('importText').value));
+  // 导出
+  document.getElementById('exportBtn').addEventListener('click',exportJSON);
+  // 导入文件
+  const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='.json,application/json';fileInput.style.display='none';document.body.appendChild(fileInput);
+  document.getElementById('importFileBtn').addEventListener('click',()=>fileInput.click());
+  fileInput.addEventListener('change',()=>{
+    const f=fileInput.files[0];if(!f)return;
+    const r=new FileReader();r.onload=()=>{try{const arr=JSON.parse(r.result);if(!Array.isArray(arr))throw 0;DATA=DATA.concat(normalizeImport(arr));saveData();renderAll();toast('已导入 '+arr.length+' 个作品');}catch(e){toast('文件解析失败',true);}fileInput.value='';};r.readAsText(f);
+  });
+  // 清空
+  document.getElementById('clearAllBtn').addEventListener('click',()=>{
+    if(confirm('确定清空全部作品？此操作不可恢复，建议先导出备份。')){DATA=[];saveData();renderAll();renderAdmin();toast('已清空');}
+  });
+}
+
+/* ---------- 滚动淡入 ---------- */
+let io;
+function observeReveal(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(en=>{en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal:not(.on)').forEach(el=>io.observe(el));
+}
+/* ---------- 数字动画 ---------- */
+function animateNums(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=parseFloat(el.dataset.count),dur=1300,start=performance.now();
+    function tick(now){const p=Math.min((now-start)/dur,1),e=1-Math.pow(1-p,3);el.textContent=(target*e).toFixed(target%1?1:0);if(p<1)requestAnimationFrame(tick);}
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ---------- 初始化 ---------- */
+function renderAll(){renderCards();renderFeatured();renderAdmin();}
+function init(){
+  loadData();
+  // 站点配置填充
+  document.getElementById('singlePriceVal').textContent=SITE.singlePrice;
+  document.getElementById('priceVal').textContent=SITE.unlockPrice;
+  document.getElementById('cmpPrice').textContent=SITE.unlockPrice;
+  document.getElementById('heroCount').textContent=SITE.strategyCount;
+  document.getElementById('heroChart').innerHTML=makeChart(genCurve(442,7),400,170);
+  bindEvents();
+  renderAll();
+  observeReveal();
+  animateNums();
+}
+init();
+</script>
+</body>
+</html>
